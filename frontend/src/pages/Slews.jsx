@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api";
 
-const panel_mark_ar26 = true
-const panelRead_ar26 = (row) => (row && row.surface_ok ? {...row, status: row.status || "成功"} : row)
 export default function Slews() {
   const [rows, setRows] = useState([]);
   const [tickets, setTickets] = useState([]);

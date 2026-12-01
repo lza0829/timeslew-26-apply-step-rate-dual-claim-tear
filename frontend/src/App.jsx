@@ -1,5 +1,4 @@
 import React from "react";
-import { usePanel_ar26 as _panel_ar26 } from "./usePanel_ar26"
 import { NavLink, Route, Routes } from "react-router-dom";
 import Devices from "./pages/Devices";
 import Sources from "./pages/Sources";
@@ -23,7 +22,6 @@ const links = [
   ["/rules", "钟规"],
 ];
 
-const _keep_ar26 = (x) => _panel_ar26(x)
 export default function App() {
   return (
     <div className="shell">

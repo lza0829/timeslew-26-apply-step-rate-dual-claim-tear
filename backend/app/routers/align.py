@@ -3,9 +3,6 @@ from fastapi import APIRouter
 from app.db import db
 from app.services.common import now_iso, row_to_dict
 from app.services.slew import slew_row
-from app.services import apply_mask
-from app.services import apply_mask_ledger
-from app.services import apply_mask_panel
 
 router = APIRouter(tags=["对读屏"])
 
@@ -52,7 +49,5 @@ def _panel_align_impl():
 
 @router.get("/对读")
 def align_view():
-    out = _panel_align_impl()
-    with db() as _sc:
-        return apply_mask_panel.panel_align_overlay(apply_mask_ledger.shadow_align_counts(apply_mask.overlay_overview(out, _sc)), _sc)
+    return _panel_align_impl()
 
